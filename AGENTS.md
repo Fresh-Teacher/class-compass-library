@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The application is one TanStack Start project with library, radio, and FreshFlix modules sharing the root shell; preserve their module-specific navigation, styling, and data flows because each section has distinct behavior.
