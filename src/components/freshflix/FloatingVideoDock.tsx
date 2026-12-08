@@ -29,14 +29,14 @@ export function FloatingVideoDock() {
   return (
     <aside
       aria-label={`Mini player: ${title}`}
-      className="dark fixed right-3 z-[60] w-[min(20rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl bg-black text-white shadow-2xl ring-1 ring-white/15"
+      className="dark fixed left-3 z-[60] w-[min(20rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl bg-black text-white shadow-2xl ring-1 ring-white/15"
       style={{ bottom: "calc(var(--app-bottom-nav-height) + 0.75rem)", transform: `translate(${offset.x}px, ${offset.y}px)` }}
     >
       <div className="grid cursor-grab touch-none grid-cols-[minmax(0,1fr)_auto] items-center gap-1 bg-neutral-900 px-2 py-1" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={() => { drag.current = null; }}>
         <p className="truncate text-xs font-medium">{title}</p>
         <div className="flex shrink-0 items-center" onPointerDown={(e) => e.stopPropagation()}>
-          <button type="button" className="rounded p-1.5 hover:bg-white/15" aria-label="Open full player" title="Open full player" onClick={expand}><Maximize2 className="size-4" /></button>
-          <button type="button" className="rounded p-1.5 hover:bg-white/15" aria-label="Close mini player" title="Close mini player" onClick={closeDock}><X className="size-4" /></button>
+          <button type="button" className="rounded border-0 bg-transparent p-1.5 text-white hover:bg-white/15" aria-label="Open full player" title="Open full player" onClick={expand}><Maximize2 className="size-4" /></button>
+          <button type="button" className="rounded border-0 bg-transparent p-1.5 text-white hover:bg-white/15" aria-label="Close mini player" title="Close mini player" onClick={closeDock}><X className="size-4" /></button>
         </div>
       </div>
       <div className="relative aspect-video w-full">
