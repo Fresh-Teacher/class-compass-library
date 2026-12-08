@@ -70,11 +70,13 @@ export default function MoviePlayer({ src, title, youtube = false, onError, onSl
       ref={player}
       onTimeUpdate={(detail) => { time.current = detail.currentTime; onTime?.(detail.currentTime); }}
       onPlay={() => { playing.current = true; }}
-      onPause={() => { playing.current = false; }}
+      onPause={() => { playing.current = false; setLoading(false); }}
       onCanPlay={() => {
         const at = resumeAt.current;
         resumeAt.current = undefined;
         if (at && player.current) player.current.currentTime = at;
+        clearReadinessTimer();
+        setLoading(false);
       }}
       className={`freshflix-player relative h-full w-full ${!started ? "player-awaiting-frame" : ""}`}
       title={title}
@@ -89,9 +91,7 @@ export default function MoviePlayer({ src, title, youtube = false, onError, onSl
       posterLoad="custom"
       onPlaying={() => { clearReadinessTimer(); setStarted(true); setLoading(false); }}
       onWaiting={() => setLoading(true)}
-      onCanPlay={() => { clearReadinessTimer(); setLoading(false); }}
       onAutoPlayFail={() => setLoading(false)}
-      onPause={() => setLoading(false)}
       onEnded={() => setLoading(false)}
       onContextMenu={(event) => event.preventDefault()}
       onError={handleError}
