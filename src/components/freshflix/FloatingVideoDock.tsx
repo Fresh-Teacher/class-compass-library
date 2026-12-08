@@ -29,7 +29,7 @@ export function FloatingVideoDock() {
   return (
     <aside
       aria-label={`Mini player: ${title}`}
-      className="dark fixed left-3 z-[60] w-[min(320px,calc(100vw-24px))] overflow-hidden rounded-xl bg-black text-white shadow-2xl ring-1 ring-white/15"
+      className="dark fixed left-3 z-[60] w-[min(180px,calc(100vw-24px))] overflow-hidden rounded-xl bg-black text-white shadow-2xl ring-1 ring-white/15 sm:w-[min(260px,calc(100vw-24px))]"
       style={{ bottom: "calc(var(--app-bottom-nav-height) + 0.75rem)", transform: `translate(${offset.x}px, ${offset.y}px)` }}
     >
       <div className="grid cursor-grab touch-none grid-cols-[minmax(0,1fr)_auto] items-center gap-1 bg-neutral-900 px-[8px] py-[4px]" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={() => { drag.current = null; }}>
