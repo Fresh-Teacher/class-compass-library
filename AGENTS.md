@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The application is one TanStack Start project with library, radio, and FreshFlix modules sharing the root shell; preserve their module-specific navigation, styling, and data flows because each section has distinct behavior.
+
+- Movies and live TV keep playing in `FloatingVideoDock` (rendered in `__root.tsx`, fed by `src/lib/freshflix/video-dock.ts`) when the viewer leaves the page mid-playback; why: playback must survive navigation across all modules, like the global music player.
