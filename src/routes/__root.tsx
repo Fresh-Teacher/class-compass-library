@@ -29,6 +29,7 @@ import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
 import { useLocation } from '@tanstack/react-router';
 import { appIdentities } from '@/lib/pwa-identity';
 import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
+import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
 
 // Entertainment (Fresh TV) keeps its own theme: dark unless the visitor chose light.
 const freshflixThemeBootstrap = `(function(){try{var p=location.pathname;if(p!=='/freshflix'&&p.indexOf('/freshflix/')!==0)return;var t=localStorage.getItem('freshflix-theme');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
@@ -171,6 +172,7 @@ function RootComponent() {
       <MusicPlayerProvider>
       {section === 'library' ? <LibraryShell><Outlet /></LibraryShell> : <Outlet />}
       <GlobalMusicPlayer />
+      <FloatingVideoDock />
       <WhatsAppChat />
       {section === 'library' && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
