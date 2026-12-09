@@ -1,6 +1,8 @@
 # Repository app import
 
 ## Playback improvements
+- [x] Keep the floating video header opaque across modules and restore audio control styling in the Library.
+- [x] Verify both styling fixes through real cross-page playback on phone and desktop, audio menus, and four focused player tests.
 - [x] Keep the compact video in the native top layer above navigation, ads and document viewers.
 - [x] Preserve one movie/live-TV instance during minimisation and expansion.
 - [x] Make Back minimise the audio dialog without navigating or stopping playback.

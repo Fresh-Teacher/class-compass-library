@@ -336,14 +336,14 @@ export function GlobalMusicPlayer() {
        {features.live && <Button variant="ghost" className="player-control" title="Reconnect to live broadcast" aria-label="Reconnect to live broadcast" onClick={() => p.playTrack(track)}><RefreshCw /><span>Reconnect</span></Button>}
        <Popover open={volumeOpen} onOpenChange={setVolumeOpen}>
         <PopoverTrigger asChild><Button variant="ghost" className="player-control" title={`Adjust volume: ${Math.round(p.volume * 100)}%`} aria-label="Adjust volume"><VolumeIcon volume={p.volume} /><span>Volume</span></Button></PopoverTrigger>
-        <PopoverContent side="top" align="center" sideOffset={12} className="z-[80] w-56" aria-label="Volume controls">
+        <PopoverContent side="top" align="center" sideOffset={12} className="music-player-scope z-[2120] w-56" aria-label="Volume controls">
          <div className="mb-3 flex items-center justify-between text-sm"><label htmlFor="player-volume">Volume</label><output htmlFor="player-volume" className="text-muted-foreground">{Math.round(p.volume * 100)}%</output></div>
          <input id="player-volume" aria-label="Volume" aria-valuetext={`${Math.round(p.volume * 100)} percent`} type="range" min="0" max="100" step="1" value={Math.round(p.volume * 100)} onChange={event => p.setVolume(Number(event.target.value) / 100)} className="h-6 w-full" />
         </PopoverContent>
        </Popover>
        {features.speed && <Select value={String(p.playbackRate)} onValueChange={value => p.setPlaybackRate(Number(value))}>
         <SelectTrigger id="player-speed" className="player-control now-playing-speed" aria-label="Playback speed" title="Playback speed"><Gauge /><span>Speed {p.playbackRate}×</span></SelectTrigger>
-        <SelectContent side="top" align="end" className="z-[90]">{[.5, .75, 1, 1.25, 1.5, 2].map(rate => <SelectItem key={rate} value={String(rate)}>{rate === 1 ? '1× (Normal)' : `${rate}×`}</SelectItem>)}</SelectContent>
+        <SelectContent side="top" align="end" className="music-player-scope z-[2121]">{[.5, .75, 1, 1.25, 1.5, 2].map(rate => <SelectItem key={rate} value={String(rate)}>{rate === 1 ? '1× (Normal)' : `${rate}×`}</SelectItem>)}</SelectContent>
        </Select>}
        {features.live && track.station && <Button asChild variant="ghost" className="player-control"><a href={track.station.website} target="_blank" rel="noopener noreferrer" aria-label={`${track.title} official website`}><ExternalLink /><span>Station</span></a></Button>}
        </footer>

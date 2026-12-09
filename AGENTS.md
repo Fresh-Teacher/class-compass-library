@@ -36,3 +36,4 @@ use the editor.
 - Intercept Back with TanStack's navigation blocker only while the audio dialog is expanded; minimise without stopping audio, then allow the next Back to navigate normally.
 - Mini-video mode swaps only the control layout for essential Vidstack play/mute controls; keep the media provider mounted to preserve playback while avoiding full-layout menu portals in the tiny window.
 - Memoize Vidstack source objects by URL/type; recreating them during presentation changes can trigger repeated source resets and freeze navigation.
+- Persistent players own their media color tokens and unlayered, narrowly scoped control defaults; why: module token changes and Library legacy resets must not restyle players during navigation.
