@@ -2,7 +2,7 @@
 .persistent-video-full { z-index: 35; overflow: hidden; }
 .persistent-video-floating { inset: auto; left: 8px; bottom: calc(var(--app-bottom-nav-height, 70px) + 12px); width: min(180px, calc(100vw - 24px)); z-index: 2147483647; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px color-mix(in oklab, var(--media-background) 50%, transparent); }
 .persistent-video-floating::backdrop { display: none; }
-.persistent-video-header { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 4px 6px; cursor: grab; touch-action: none; background: var(--media-muted); }
+.persistent-video-header { --video-dock-header: color-mix(in oklab, var(--media-foreground) 12%, var(--media-background)); display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 4px 6px; cursor: grab; touch-action: none; background: var(--video-dock-header); }
 .persistent-video-header[hidden] { display: none; }
 .persistent-video-header p { min-width: 0; flex: 1; margin: 0; font-size: 13px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .persistent-video-header > div { display: flex; flex-shrink: 0; }
