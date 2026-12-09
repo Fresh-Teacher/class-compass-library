@@ -41,9 +41,9 @@ export function FloatingVideoDock() {
       if (element.matches(":popover-open")) element.hidePopover();
       if (floating) element.showPopover();
     };
-    raise();
+    const scheduled = requestAnimationFrame(raise);
     document.addEventListener("fullscreenchange", raise);
-    return () => document.removeEventListener("fullscreenchange", raise);
+    return () => { cancelAnimationFrame(scheduled); document.removeEventListener("fullscreenchange", raise); };
   }, [floating, item?.session, pathname]);
   if (!item) return null;
   const title = item.kind === "movie" ? item.title : `${item.channel.name} live`;
