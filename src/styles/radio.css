@@ -420,9 +420,9 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .now-playing-dialog button[aria-pressed=true] { color:var(--primary); }
 .now-playing-transport > button:not(.now-playing-play) { width:40px; height:40px; color:var(--muted-foreground); }
 .now-playing-transport > button[aria-pressed=true] { color:var(--primary); }
-.now-playing-backdrop { position:fixed; inset:0; z-index:69; background:var(--overlay); backdrop-filter:blur(14px); }
+.now-playing-backdrop { position:fixed; inset:0; z-index:2099; background:var(--overlay); backdrop-filter:blur(14px); }
 @property --player-orbit { syntax:"<angle>"; initial-value:0deg; inherits:false; }
-.now-playing-dialog { position:fixed; z-index:70; left:50%; top:50%; transform:translate(-50%,-50%); width:min(calc(100% - 24px),520px); height:min(820px,calc(100dvh - 24px)); max-height:calc(100dvh - 24px); overflow:hidden; background:var(--player-surface) padding-box, conic-gradient(from var(--player-orbit),var(--border) 0deg,var(--player-electric) 60deg,var(--border) 100deg,var(--player-lilac) 180deg,var(--border) 230deg,var(--player-coral) 300deg,var(--border) 360deg) border-box; color:var(--foreground); border:1.5px solid transparent; border-radius:28px; box-shadow:0 24px 60px var(--overlay), -8px -6px 30px color-mix(in oklch,var(--player-electric) 15%,transparent), 8px 10px 34px color-mix(in oklch,var(--player-lilac) 18%,transparent); display:flex; flex-direction:column; outline:none; padding:12px 24px 18px; }
+.now-playing-dialog { position:fixed; z-index:2100; left:50%; top:50%; transform:translate(-50%,-50%); width:min(calc(100% - 24px),520px); height:min(820px,calc(100dvh - 24px)); max-height:calc(100dvh - 24px); overflow:hidden; background:var(--player-surface) padding-box, conic-gradient(from var(--player-orbit, 0deg),var(--border) 0deg,var(--player-electric) 60deg,var(--border) 100deg,var(--player-lilac) 180deg,var(--border) 230deg,var(--player-coral) 300deg,var(--border) 360deg) border-box; background-color:var(--card); color:var(--foreground); border:1.5px solid transparent; border-radius:28px; box-shadow:0 24px 60px var(--overlay), -8px -6px 30px color-mix(in oklch,var(--player-electric) 15%,transparent), 8px 10px 34px color-mix(in oklch,var(--player-lilac) 18%,transparent); display:flex; flex-direction:column; outline:none; padding:12px 24px 18px; }
 .now-playing-header { display:grid; grid-template-columns:64px minmax(0,1fr) 64px; align-items:center; gap:6px; width:100%; max-width:1000px; margin:0 auto; flex-shrink:0; }
 .now-playing-header-control { width:64px; height:44px; }
 .now-playing-body { width:100%; flex:1; min-height:0; display:grid; grid-template-rows:minmax(0,1fr) auto auto auto auto; gap:clamp(6px,1.6dvh,16px); padding:12px 0 0; }
@@ -430,7 +430,7 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .now-playing-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .now-playing-placeholder { width:64px; height:64px; color:var(--muted-foreground); }
 .now-playing-details { min-width:0; }
-.now-playing-details h1 { font-size:28px; line-height:1.2; font-weight:700; margin:0 0 6px; overflow-wrap:anywhere; }
+.now-playing-details h1 { color:var(--foreground); font-size:28px; line-height:1.2; font-weight:700; margin:0 0 6px; overflow-wrap:anywhere; }
 .now-playing-details > p { font-size:17px; color:var(--muted-foreground); margin:0; }
 .now-playing-details > p[role] { font-size:12px; margin-top:5px; }
 .now-playing-details > p[role=alert] { color:var(--destructive); }
