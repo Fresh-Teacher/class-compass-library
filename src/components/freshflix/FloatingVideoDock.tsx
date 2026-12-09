@@ -37,7 +37,7 @@ export function FloatingVideoDock() {
     if (!element) return;
     // Native popovers sit above even the document viewer's maximum z-index and fullscreen layer.
     const raise = () => {
-      if (!element.showPopover) return;
+      if (!element.showPopover || !element.hasAttribute('popover')) return;
       if (element.matches(":popover-open")) element.hidePopover();
       if (floating) element.showPopover();
     };
