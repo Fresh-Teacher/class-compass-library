@@ -52,8 +52,8 @@ export function QueueDialog({ open, onOpenChange, queue, currentIndex, onPlay, o
 
   return <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogPortal>
-      <DialogBackdrop className="queue-backdrop" />
-      <DialogSurface className="queue-dialog">
+      <DialogBackdrop className="music-player-scope queue-backdrop" />
+      <DialogSurface className="music-player-scope queue-dialog">
         <header className="queue-dialog-header">
           <div className="min-w-0">
             <DialogTitle className="text-lg font-bold">Play queue</DialogTitle>
