@@ -73,7 +73,7 @@ export function FloatingVideoDock() {
       </div>
     </div>
     <div className="persistent-video-content"><Suspense fallback={null}>
-      {item.kind === "movie" ? <MoviePlayback key={item.session} src={item.src} title={item.title} youtube={item.youtube} {...item.callbacks} />
+      {item.kind === "movie" ? <MoviePlayback key={item.session} src={item.src} title={item.title} youtube={item.youtube} mini={floating} {...item.callbacks} />
         : <LiveTvPlayback key={item.session} channel={item.channel} mini={floating} {...item.callbacks} />}
     </Suspense></div>
   </aside>;

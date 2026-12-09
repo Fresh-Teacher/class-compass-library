@@ -10,4 +10,7 @@
 .persistent-video-header button svg { width: 18px; height: 18px; }
 .persistent-video-content { width: 100%; height: 100%; }
 .persistent-video-floating .persistent-video-content { height: auto; aspect-ratio: 16 / 9; }
+.mini-video-controls { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; padding: 2px 4px; background: color-mix(in oklab, var(--media-background) 65%, transparent); }
+.mini-video-control { display: grid; place-items: center; width: 28px; height: 28px; padding: 4px; background: transparent; border: 0; color: var(--media-foreground); }
+.mini-video-control svg { width: 20px; height: 20px; }
 @media (min-width: 640px) { .persistent-video-floating { width: 260px; } }

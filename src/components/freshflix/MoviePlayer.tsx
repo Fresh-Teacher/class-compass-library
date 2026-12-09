@@ -5,6 +5,7 @@ import { VideoLoader } from "./VideoLoader";
 import { PersistentVideoSlot } from "./PersistentVideoSlot";
 import { PlayerGestures } from "./PlayerGestures";
 import { MovieSeekButton } from "./MovieSeekButton";
+import { MiniVideoControls } from "./MiniVideoControls";
 
 // Vidstack's layout uses reactive refs; do not recreate its menu tree on loading updates.
 const MovieControls = memo(function MovieControls() {
@@ -32,7 +33,7 @@ export default function MoviePlayer(props: MoviePlayerProps) {
   return <PersistentVideoSlot selection={{ ...props, kind: "movie", youtube: props.youtube ?? false }} />;
 }
 
-export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, startTime, onTime, overlay }: MoviePlayerProps) {
+export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
   const time = useRef(0);
   const resumeAt = useRef(startTime);
   const player = useRef<MediaPlayerInstance>(null);
@@ -114,7 +115,7 @@ export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoad
       <MediaProvider />
       <PlayerGestures seek />
       <VideoLoader loading={loading} />
-      <MovieControls />
+      {mini ? <MiniVideoControls /> : <MovieControls />}
       {overlay}
     </MediaPlayer>
   );
