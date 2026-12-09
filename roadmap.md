@@ -1,5 +1,11 @@
 # Repository app import
 
+## Playback improvements
+- [ ] Keep the compact video above navigation, ads and document viewers.
+- [ ] Preserve one movie/live-TV instance during minimisation and expansion.
+- [ ] Make Back minimise the audio dialog without navigating or stopping playback.
+- [ ] Verify playback and navigation with focused tests and real browser flows.
+
 - [x] Copy the complete application, catalogs, files, styles and tests.
 - [x] Install missing packages.
 - [x] Run the migrated tests and confirm the build.

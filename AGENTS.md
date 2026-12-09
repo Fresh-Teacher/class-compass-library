@@ -31,4 +31,6 @@ use the editor.
 
 - The application is one TanStack Start project with library, radio, and FreshFlix modules sharing the root shell; preserve their module-specific navigation, styling, and data flows because each section has distinct behavior.
 
-- Movies and live TV keep playing in `FloatingVideoDock` (rendered in `__root.tsx`, fed by `src/lib/freshflix/video-dock.ts`) when the viewer leaves the page mid-playback; why: playback must survive navigation across all modules, like the global music player.
+- Movie and live-TV media instances belong to the root `FloatingVideoDock`; pages register presentation slots through `PersistentVideoSlot`, never mount separate media instances, so navigation preserves the media node and buffer.
+- Floating video uses a manual native popover with a maximum-z-index fallback, so document viewers and ads cannot cover it without making the rest of the app modal.
+- Intercept Back with TanStack's navigation blocker only while the audio dialog is expanded; minimise without stopping audio, then allow the next Back to navigate normally.

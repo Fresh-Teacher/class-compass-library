@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from "@vidstack/react";
 import { DefaultVideoLayout, defaultLayoutIcons } from "@vidstack/react/player/layouts/default";
 import { VideoLoader } from "./VideoLoader";
-import { dockOnLeave, rememberHref, takeDockTime } from "@/lib/freshflix/video-dock";
+import { PersistentVideoSlot } from "./PersistentVideoSlot";
 import { PlayerGestures } from "./PlayerGestures";
 import { MovieSeekButton } from "./MovieSeekButton";
 
@@ -19,17 +19,14 @@ export type MoviePlayerProps = {
   overlay?: ReactNode;
 };
 
-export default function MoviePlayer({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
+export default function MoviePlayer(props: MoviePlayerProps) {
+  return <PersistentVideoSlot selection={{ ...props, kind: "movie", youtube: props.youtube ?? false }} />;
+}
+
+export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, startTime, onTime, overlay }: MoviePlayerProps) {
   const time = useRef(0);
-  const playing = useRef(false);
-  const resumeAt = useRef<number | undefined>(undefined);
+  const resumeAt = useRef(startTime);
   const player = useRef<MediaPlayerInstance>(null);
-  useEffect(() => {
-    resumeAt.current = mini ? startTime : takeDockTime(src);
-    if (mini) return;
-    const path = rememberHref();
-    return () => dockOnLeave(path, playing.current, (href, p) => ({ kind: "movie", src, title, youtube, time: time.current, href, path: p }));
-  }, [src]);
   const [started, setStarted] = useState(false);
   const [loading, setLoading] = useState(true);
   const readinessTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -69,8 +66,7 @@ export default function MoviePlayer({ src, title, youtube = false, onError, onSl
     <MediaPlayer
       ref={player}
       onTimeUpdate={(detail) => { time.current = detail.currentTime; onTime?.(detail.currentTime); }}
-      onPlay={() => { playing.current = true; }}
-      onPause={() => { playing.current = false; setLoading(false); }}
+      onPause={() => setLoading(false)}
       onCanPlay={() => {
         const at = resumeAt.current;
         resumeAt.current = undefined;

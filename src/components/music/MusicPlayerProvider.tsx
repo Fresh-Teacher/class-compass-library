@@ -1,5 +1,5 @@
 import { createContext, useContext, useRef, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
-import { Link, useLocation } from '@tanstack/react-router';
+import { Link, useLocation, useBlocker } from '@tanstack/react-router';
 import { Play, Pause, SkipBack, SkipForward, VolumeX, ListMusic, X, Shuffle, Repeat, Repeat1, ChevronDown, Music2, Gauge, Radio, RefreshCw, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Content as DialogSurface, Overlay as DialogBackdrop } from '@radix-ui/react-dialog';
@@ -276,6 +276,14 @@ export function GlobalMusicPlayer() {
  const [scope, setScope] = useState<HTMLDivElement | null>(null);
  const track = p.currentTrack;
  const features = playbackFeatures(track);
+ useBlocker({
+  shouldBlockFn: ({ action }) => {
+   if (action !== 'BACK' || !track || !expanded) return false;
+   setExpanded(false); setQueueOpen(false); setVolumeOpen(false);
+   return true;
+  },
+  enableBeforeUnload: false,
+ });
  useEffect(() => {
   if (!track) { setExpanded(true); setQueueOpen(false); setVolumeOpen(false); }
  }, [track]);

@@ -4,16 +4,14 @@ import type { LiveTvChannel } from '@/lib/freshflix/live-tv';
 import { VideoLoader } from './VideoLoader';
 import { PlayerGestures } from './PlayerGestures';
 import { LiveTvControls } from './LiveTvControls';
-import { dockOnLeave, rememberHref } from '@/lib/freshflix/video-dock';
+import { PersistentVideoSlot } from './PersistentVideoSlot';
 import type { ReactNode } from 'react';
 
-export default function LiveTvPlayer({ channel, onError, onChannelChange, mini = false, overlay }: { channel: LiveTvChannel; onError: () => void; onChannelChange?: (id: string) => void; mini?: boolean; overlay?: ReactNode }) {
-  const playing = useRef(false);
-  useEffect(() => {
-    if (mini) return;
-    const path = rememberHref();
-    return () => dockOnLeave(path, playing.current, (href, p) => ({ kind: 'live', channel, href, path: p }));
-  }, [channel.id]);
+type LivePlayerProps = { channel: LiveTvChannel; onError: () => void; onChannelChange?: (id: string) => void; mini?: boolean; overlay?: ReactNode };
+export default function LiveTvPlayer(props: LivePlayerProps) {
+  return <PersistentVideoSlot selection={{ ...props, kind: 'live' }} />;
+}
+export function LiveTvPlayback({ channel, onError, onChannelChange, mini = false, overlay }: LivePlayerProps) {
   const [loading, setLoading] = useState(true);
   const [restart, setRestart] = useState(0);
   const player = useRef<MediaPlayerInstance>(null);
@@ -75,8 +73,7 @@ export default function LiveTvPlayer({ channel, onError, onChannelChange, mini =
         instance.muted = true;
         void instance.play().catch(() => setLoading(false));
       }}
-      onPlay={() => { playing.current = true; }}
-      onPause={() => { playing.current = false; setLoading(false); }}
+      onPause={() => setLoading(false)}
       onError={handleError}
       onProviderChange={provider => {
         if (isVideoProvider(provider)) provider.video.setAttribute('autopictureinpicture', '');
@@ -96,7 +93,8 @@ export default function LiveTvPlayer({ channel, onError, onChannelChange, mini =
       <MediaProvider />
       <PlayerGestures />
       <VideoLoader loading={loading} />
-      {mini ? overlay : <LiveTvControls channel={channel} {...(onChannelChange ? { onChannelChange } : {})} />}
+      <LiveTvControls channel={channel} {...(!mini && onChannelChange ? { onChannelChange } : {})} />
+      {overlay}
     </MediaPlayer>
   );
 }
