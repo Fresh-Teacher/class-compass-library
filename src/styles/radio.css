@@ -408,6 +408,18 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .info-content { gap:26px; padding-top:28px; }
 }
 /* The audio stays mounted while only its presentation expands and minimises. */
+/* Unlayered, player-only defaults survive the Library's legacy revert-layer reset.
+   Keep these before the individual controls so their surfaces and sizes still win. */
+:where(.music-player-scope, .now-playing-dialog) { font-family:var(--font-sans); font-size:14px; line-height:1.5; color:var(--foreground); }
+:where(.music-player-scope, .now-playing-dialog) :where(*, *::before, *::after) { box-sizing:border-box; }
+:where(.music-player-scope, .now-playing-dialog) :where(button, a[data-slot="button"]) { appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 12px; border:0; border-radius:var(--radius); background:transparent; color:inherit; font:inherit; font-weight:500; text-decoration:none; cursor:pointer; flex-shrink:0; }
+:where(.music-player-scope, .now-playing-dialog) :where(button, a[data-slot="button"]) > svg { width:16px; height:16px; flex-shrink:0; pointer-events:none; }
+:where(.music-player-scope, .now-playing-dialog) :where(button, a[data-slot="button"]):focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+:where(.music-player-scope, .now-playing-dialog) button:disabled { pointer-events:none; opacity:.5; }
+:where(.music-player-scope, .now-playing-dialog) a { color:inherit; text-decoration:none; }
+.now-playing-dialog button[aria-pressed=true] { color:var(--primary); }
+.now-playing-transport > button:not(.now-playing-play) { width:40px; height:40px; color:var(--muted-foreground); }
+.now-playing-transport > button[aria-pressed=true] { color:var(--primary); }
 .now-playing-backdrop { position:fixed; inset:0; z-index:69; background:var(--overlay); backdrop-filter:blur(14px); }
 @property --player-orbit { syntax:"<angle>"; initial-value:0deg; inherits:false; }
 .now-playing-dialog { position:fixed; z-index:70; left:50%; top:50%; transform:translate(-50%,-50%); width:min(calc(100% - 24px),520px); height:min(820px,calc(100dvh - 24px)); max-height:calc(100dvh - 24px); overflow:hidden; background:var(--player-surface) padding-box, conic-gradient(from var(--player-orbit),var(--border) 0deg,var(--player-electric) 60deg,var(--border) 100deg,var(--player-lilac) 180deg,var(--border) 230deg,var(--player-coral) 300deg,var(--border) 360deg) border-box; color:var(--foreground); border:1.5px solid transparent; border-radius:28px; box-shadow:0 24px 60px var(--overlay), -8px -6px 30px color-mix(in oklch,var(--player-electric) 15%,transparent), 8px 10px 34px color-mix(in oklch,var(--player-lilac) 18%,transparent); display:flex; flex-direction:column; outline:none; padding:12px 24px 18px; }
