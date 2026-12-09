@@ -10,6 +10,7 @@ import { useMovieImage } from "@/hooks/freshflix/use-movie-image";
 import { selectedStreamIndex, translatorNames, vjSlug } from "@/lib/freshflix/seo";
 import { AdSenseBanner } from "./AdSenseBanner";
 import { VideoLoader } from "./VideoLoader";
+import { useDockItem } from "@/lib/freshflix/video-dock";
 
 // Fetch the player only when someone intends to watch, never on a detail-page visit.
 let playerChunk: Promise<typeof import("./MoviePlayer")> | null = null;
@@ -110,10 +111,16 @@ export function DetailPage({ d, rows, selectedVj, onVjChange }: { d: MediaDetail
 }
 
 function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection) {
+  const dock = useDockItem();
   // Streams arrive with the detail from the server, translated releases first.
   const streams = d.kind === "movie" ? (d.streams ?? []) : [];
   const selectedIndex = selectedStreamIndex(streams, selectedVj);
   const [mode, setMode] = useState<"idle" | "trailer" | "movie">("idle");
+  useEffect(() => {
+    if (dock?.kind !== "movie" || dock.path !== window.location.pathname) return;
+    if (streams.some(stream => stream.href === dock.src)) setMode("movie");
+    else if (dock.youtube) setMode("trailer");
+  }, [dock?.session]);
   const [streamIndex, setStreamIndex] = useState(selectedIndex >= 0 ? selectedIndex : 0);
   const [failed, setFailed] = useState(false);
   const [slowLoading, setSlowLoading] = useState(false);
