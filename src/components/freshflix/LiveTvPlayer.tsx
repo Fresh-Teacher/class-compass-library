@@ -13,7 +13,7 @@ export default function LiveTvPlayer(props: LivePlayerProps) {
   return <PersistentVideoSlot selection={{ ...props, kind: 'live' }} />;
 }
 export function LiveTvPlayback({ channel, onError, onChannelChange, mini = false, overlay }: LivePlayerProps) {
-  const source = useMemo(() => ({ src: channel.streamUrl, type: 'application/x-mpegurl' }), [channel.streamUrl]);
+  const source = useMemo(() => ({ src: channel.streamUrl, type: 'application/x-mpegurl' as const }), [channel.streamUrl]);
   const [loading, setLoading] = useState(true);
   const [restart, setRestart] = useState(0);
   const player = useRef<MediaPlayerInstance>(null);

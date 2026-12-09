@@ -34,7 +34,7 @@ export default function MoviePlayer(props: MoviePlayerProps) {
 }
 
 export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
-  const source = useMemo(() => youtube ? src : { src, type: "video/mp4" }, [src, youtube]);
+  const source = useMemo(() => youtube ? src : { src, type: "video/mp4" as const }, [src, youtube]);
   const time = useRef(0);
   const resumeAt = useRef(startTime);
   const player = useRef<MediaPlayerInstance>(null);

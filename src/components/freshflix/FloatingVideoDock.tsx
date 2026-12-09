@@ -61,7 +61,7 @@ export function FloatingVideoDock() {
     setOffset({ x: Math.max(8 - (box.left - offset.x), Math.min(x, window.innerWidth - box.width - 8 - (box.left - offset.x))),
       y: Math.max(8 - (box.top - offset.y), Math.min(y, bottom - box.height - 8 - (box.top - offset.y))) });
   };
-  return <aside ref={frame}
+  return <aside ref={frame} popover={floating ? "manual" : undefined}
     aria-label={floating ? `Mini player: ${title}` : `Video player: ${title}`}
     className={`persistent-video-frame dark ${floating ? "persistent-video-floating" : "persistent-video-full"}`}
     style={floating ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : rect}>

@@ -35,3 +35,4 @@ use the editor.
 - Floating video uses a manual native popover with a maximum-z-index fallback, so document viewers and ads cannot cover it without making the rest of the app modal.
 - Intercept Back with TanStack's navigation blocker only while the audio dialog is expanded; minimise without stopping audio, then allow the next Back to navigate normally.
 - Mini-video mode swaps only the control layout for essential Vidstack play/mute controls; keep the media provider mounted to preserve playback while avoiding full-layout menu portals in the tiny window.
+- Memoize Vidstack source objects by URL/type; recreating them during presentation changes can trigger repeated source resets and freeze navigation.
