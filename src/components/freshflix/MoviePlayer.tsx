@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from "@vidstack/react";
 import { DefaultVideoLayout, defaultLayoutIcons } from "@vidstack/react/player/layouts/default";
 import { VideoLoader } from "./VideoLoader";
@@ -34,6 +34,7 @@ export default function MoviePlayer(props: MoviePlayerProps) {
 }
 
 export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
+  const source = useMemo(() => youtube ? src : { src, type: "video/mp4" }, [src, youtube]);
   const time = useRef(0);
   const resumeAt = useRef(startTime);
   const player = useRef<MediaPlayerInstance>(null);
@@ -86,7 +87,7 @@ export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoad
       }}
       className={`freshflix-player relative h-full w-full ${!started ? "player-awaiting-frame" : ""}`}
       title={title}
-      src={youtube ? src : { src, type: "video/mp4" }}
+      src={source}
       viewType="video"
       streamType="on-demand"
       autoPlay

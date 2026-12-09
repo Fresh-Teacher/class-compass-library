@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { isHLSProvider, isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from '@vidstack/react';
 import type { LiveTvChannel } from '@/lib/freshflix/live-tv';
 import { VideoLoader } from './VideoLoader';
@@ -13,6 +13,7 @@ export default function LiveTvPlayer(props: LivePlayerProps) {
   return <PersistentVideoSlot selection={{ ...props, kind: 'live' }} />;
 }
 export function LiveTvPlayback({ channel, onError, onChannelChange, mini = false, overlay }: LivePlayerProps) {
+  const source = useMemo(() => ({ src: channel.streamUrl, type: 'application/x-mpegurl' }), [channel.streamUrl]);
   const [loading, setLoading] = useState(true);
   const [restart, setRestart] = useState(0);
   const player = useRef<MediaPlayerInstance>(null);
@@ -57,7 +58,7 @@ export function LiveTvPlayback({ channel, onError, onChannelChange, mini = false
       ref={player}
       className="freshflix-player live-tv-player relative h-full w-full"
       title={`${channel.name} live`}
-      src={{ src: channel.streamUrl, type: 'application/x-mpegurl' }}
+      src={source}
       viewType="video"
       streamType="live"
       autoPlay
