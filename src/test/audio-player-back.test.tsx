@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createMemoryHistory, createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router';
+import { createBrowserHistory, createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router';
 import { GlobalMusicPlayer, MusicPlayerProvider, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -12,10 +12,12 @@ it('Back minimises audio without navigating or replacing it; the next Back navig
     const player = useMusicPlayer();
     return <button onClick={() => player.playTrack({ id: 'station', artistId: 'live-radio', title: 'Station', artist: 'Kampala', cover: '', audioUrl: 'https://example.com/live', kind: 'radio' })}>Start station</button>;
   }
-  const root = createRootRoute({ component: () => <MusicPlayerProvider><PlayStation /><GlobalMusicPlayer /><Outlet /></MusicPlayerProvider> });
-  const home = createRoute({ getParentRoute: () => root, path: '/', component: () => <p>Library</p> });
-  const radio = createRoute({ getParentRoute: () => root, path: '/radio', component: () => <p>Radio</p> });
-  const history = createMemoryHistory({ initialEntries: ['/', '/radio'], initialIndex: 1 });
+  const root = createRootRoute({ staticData: { sitemap: false }, component: () => <MusicPlayerProvider><PlayStation /><GlobalMusicPlayer /><Outlet /></MusicPlayerProvider> });
+  const home = createRoute({ staticData: { sitemap: false }, getParentRoute: () => root, path: '/', component: () => <p>Library</p> });
+  const radio = createRoute({ staticData: { sitemap: false }, getParentRoute: () => root, path: '/radio', component: () => <p>Radio</p> });
+  window.history.replaceState(null, '', '/');
+  const history = createBrowserHistory({ window });
+  history.push('/radio');
   const router = createRouter({ routeTree: root.addChildren([home, radio]), history, isServer: false });
   render(<RouterProvider router={router} />);
   await waitFor(() => expect(router.state.location.pathname).toBe('/radio'));
@@ -32,4 +34,5 @@ it('Back minimises audio without navigating or replacing it; the next Back navig
   expect(vi.mocked(HTMLMediaElement.prototype.pause).mock.calls.length).toBe(pauses);
   act(() => history.back());
   await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+  history.destroy();
 });

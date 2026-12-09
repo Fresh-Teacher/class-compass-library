@@ -283,6 +283,7 @@ export function GlobalMusicPlayer() {
    return true;
   },
   enableBeforeUnload: false,
+  disabled: !track || !expanded,
  });
  useEffect(() => {
   if (!track) { setExpanded(true); setQueueOpen(false); setVolumeOpen(false); }
