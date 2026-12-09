@@ -1,10 +1,10 @@
 # Repository app import
 
 ## Playback improvements
-- [ ] Keep the compact video above navigation, ads and document viewers.
-- [ ] Preserve one movie/live-TV instance during minimisation and expansion.
-- [ ] Make Back minimise the audio dialog without navigating or stopping playback.
-- [ ] Verify playback and navigation with focused tests and real browser flows.
+- [x] Keep the compact video in the native top layer above navigation, ads and document viewers.
+- [x] Preserve one movie/live-TV instance during minimisation and expansion.
+- [x] Make Back minimise the audio dialog without navigating or stopping playback.
+- [x] Verify real movie minimisation/expansion and 20 focused regression tests; live-TV continuity and audio Back covered by tests.
 
 - [x] Copy the complete application, catalogs, files, styles and tests.
 - [x] Install missing packages.
