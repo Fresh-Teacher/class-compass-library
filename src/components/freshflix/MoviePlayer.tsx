@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from "@vidstack/react";
 import { DefaultVideoLayout, defaultLayoutIcons } from "@vidstack/react/player/layouts/default";
 import { VideoLoader } from "./VideoLoader";
 import { PersistentVideoSlot } from "./PersistentVideoSlot";
 import { PlayerGestures } from "./PlayerGestures";
 import { MovieSeekButton } from "./MovieSeekButton";
+
+// Vidstack's layout uses reactive refs; do not recreate its menu tree on loading updates.
+const MovieControls = memo(function MovieControls() {
+  return <DefaultVideoLayout noGestures colorScheme="dark" icons={defaultLayoutIcons}
+    smallLayoutWhen={({ width, height }) => width < 768 || height < 380}
+    slots={{ downloadButton: null, bufferingIndicator: null,
+      beforePlayButton: <MovieSeekButton seconds={-10} />,
+      afterPlayButton: <MovieSeekButton seconds={10} /> }} />;
+});
 
 export type MoviePlayerProps = {
   src: string;
@@ -105,16 +114,7 @@ export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoad
       <MediaProvider />
       <PlayerGestures seek />
       <VideoLoader loading={loading} />
-      <DefaultVideoLayout
-        noGestures
-        colorScheme="dark"
-        icons={defaultLayoutIcons}
-        smallLayoutWhen={({ width, height }) => width < 768 || height < 380}
-        slots={{ downloadButton: null, bufferingIndicator: null,
-          beforePlayButton: <MovieSeekButton seconds={-10} />,
-          afterPlayButton: <MovieSeekButton seconds={10} />,
-        }}
-      />
+      <MovieControls />
       {overlay}
     </MediaPlayer>
   );
