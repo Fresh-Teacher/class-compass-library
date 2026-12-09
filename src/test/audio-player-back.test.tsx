@@ -16,8 +16,9 @@ it('Back minimises audio without navigating or replacing it; the next Back navig
   const home = createRoute({ getParentRoute: () => root, path: '/', component: () => <p>Library</p> });
   const radio = createRoute({ getParentRoute: () => root, path: '/radio', component: () => <p>Radio</p> });
   const history = createMemoryHistory({ initialEntries: ['/', '/radio'], initialIndex: 1 });
-  const router = createRouter({ routeTree: root.addChildren([home, radio]), history });
+  const router = createRouter({ routeTree: root.addChildren([home, radio]), history, isServer: false });
   render(<RouterProvider router={router} />);
+  await waitFor(() => expect(router.state.location.pathname).toBe('/radio'));
   fireEvent.click(await screen.findByRole('button', { name: 'Start station' }));
   await screen.findByRole('dialog');
   const audio = document.querySelector('audio');
