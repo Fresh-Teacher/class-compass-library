@@ -1,0 +1,34 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createMemoryHistory, createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router';
+import { GlobalMusicPlayer, MusicPlayerProvider, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
+
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+it('Back minimises audio without navigating or replacing it; the next Back navigates', async () => {
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+  vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+  function PlayStation() {
+    const player = useMusicPlayer();
+    return <button onClick={() => player.playTrack({ id: 'station', artistId: 'live-radio', title: 'Station', artist: 'Kampala', cover: '', audioUrl: 'https://example.com/live', kind: 'radio' })}>Start station</button>;
+  }
+  const root = createRootRoute({ component: () => <MusicPlayerProvider><PlayStation /><GlobalMusicPlayer /><Outlet /></MusicPlayerProvider> });
+  const home = createRoute({ getParentRoute: () => root, path: '/', component: () => <p>Library</p> });
+  const radio = createRoute({ getParentRoute: () => root, path: '/radio', component: () => <p>Radio</p> });
+  const history = createMemoryHistory({ initialEntries: ['/', '/radio'], initialIndex: 1 });
+  const router = createRouter({ routeTree: root.addChildren([home, radio]), history });
+  render(<RouterProvider router={router} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Start station' }));
+  await screen.findByRole('dialog');
+  const audio = document.querySelector('audio');
+  const loads = vi.mocked(HTMLMediaElement.prototype.load).mock.calls.length;
+  const pauses = vi.mocked(HTMLMediaElement.prototype.pause).mock.calls.length;
+  act(() => history.back());
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  expect(history.location.pathname).toBe('/radio');
+  expect(document.querySelector('audio')).toBe(audio);
+  expect(vi.mocked(HTMLMediaElement.prototype.load).mock.calls.length).toBe(loads);
+  expect(vi.mocked(HTMLMediaElement.prototype.pause).mock.calls.length).toBe(pauses);
+  act(() => history.back());
+  await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+});
