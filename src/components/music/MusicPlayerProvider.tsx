@@ -1,6 +1,6 @@
 import { createContext, useContext, useRef, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
 import { Link, useLocation, useBlocker } from '@tanstack/react-router';
-import { Play, Pause, SkipBack, SkipForward, VolumeX, ListMusic, X, Shuffle, Repeat, Repeat1, ChevronDown, Music2, Gauge, Radio, RefreshCw, ExternalLink } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, VolumeX, ListMusic, X, Shuffle, Repeat, Repeat1, ChevronDown, Music2, Gauge, Radio, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Content as DialogSurface, Overlay as DialogBackdrop } from '@radix-ui/react-dialog';
 import { Dialog, DialogPortal, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -12,6 +12,7 @@ import { EqualizerBars } from './EqualizerBars';
 import { QueueDialog } from './QueueDialog';
 import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
 import { playbackFeatures } from '@/lib/music/playback-policy';
+import { pauseAllVideos } from '@/lib/playback';
 export type { MusicTrack };
 interface Player {
  queue: MusicTrack[]; currentTrack: MusicTrack | undefined; nextTrack: MusicTrack | undefined; currentIndex: number; isPlaying: boolean; isLoading: boolean;
@@ -152,11 +153,17 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
    audio.pause(); setPlaying(false); setLoading(false);
   } else { if (liveRef.current) audio.load(); start(); }
  }, [currentTrack, start]);
- // Watching TV or a movie pauses music/radio so the two never play over each other.
+ // The most recently started medium wins: video pauses radio, and radio pauses video.
  useEffect(() => {
   const onPlay = (event: Event) => {
    const audio = ref.current;
-   if (!(event.target instanceof HTMLVideoElement) || !audio) return;
+   const media = event.target;
+   if (!audio) return;
+   if (media === audio) {
+    pauseAllVideos();
+    return;
+   }
+   if (!(media instanceof HTMLVideoElement)) return;
    if (!wantsPlayback.current && audio.paused) return;
    wantsPlayback.current = false; ++request.current;
    audio.pause(); setPlaying(false); setLoading(false);
@@ -345,7 +352,6 @@ export function GlobalMusicPlayer() {
         <SelectTrigger id="player-speed" className="player-control now-playing-speed" aria-label="Playback speed" title="Playback speed"><Gauge /><span>Speed {p.playbackRate}×</span></SelectTrigger>
         <SelectContent side="top" align="end" className="music-player-scope z-[2121]">{[.5, .75, 1, 1.25, 1.5, 2].map(rate => <SelectItem key={rate} value={String(rate)}>{rate === 1 ? '1× (Normal)' : `${rate}×`}</SelectItem>)}</SelectContent>
        </Select>}
-       {features.live && track.station && <Button asChild variant="ghost" className="player-control"><a href={track.station.website} target="_blank" rel="noopener noreferrer" aria-label={`${track.title} official website`}><ExternalLink /><span>Station</span></a></Button>}
        </footer>
       {features.queue && <QueueDialog open={queueOpen} onOpenChange={setQueueOpen} queue={p.queue} currentIndex={p.currentIndex} onPlay={song => p.playTrack(song, p.queue)} onMove={p.moveQueueTrack} />}
       </div>

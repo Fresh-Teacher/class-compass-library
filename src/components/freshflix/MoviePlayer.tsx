@@ -6,6 +6,7 @@ import { PersistentVideoSlot } from "./PersistentVideoSlot";
 import { PlayerGestures } from "./PlayerGestures";
 import { MovieSeekButton } from "./MovieSeekButton";
 import { MiniVideoControls } from "./MiniVideoControls";
+import { VideoMediaSession, VideoPauseListener } from "./VideoMediaSession";
 
 // Vidstack's layout uses reactive refs; do not recreate its menu tree on loading updates.
 const MovieControls = memo(function MovieControls() {
@@ -114,6 +115,8 @@ export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoad
       }}
     >
       <MediaProvider />
+      <VideoPauseListener />
+      <VideoMediaSession title={title} />
       <PlayerGestures seek />
       <VideoLoader loading={loading} />
       {mini ? <MiniVideoControls /> : <MovieControls />}

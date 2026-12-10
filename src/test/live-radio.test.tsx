@@ -71,4 +71,15 @@ describe('shared radio and song audio provider', () => {
     expect(player?.currentTrack?.kind).toBeUndefined();
     expect(player?.queue).toEqual([song]);
   });
+  it('pauses a playing movie or TV channel when radio starts', () => {
+    const video = document.createElement('video');
+    document.body.append(video);
+    const pause = vi.spyOn(video, 'pause');
+    act(() => player?.playTrack(station));
+    const audio = document.querySelector('audio');
+    if (!audio) throw new Error('Global audio is missing');
+    act(() => { audio.dispatchEvent(new Event('play')); });
+    expect(pause).toHaveBeenCalled();
+    video.remove();
+  });
 });

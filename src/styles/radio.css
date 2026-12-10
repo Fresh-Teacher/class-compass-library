@@ -422,7 +422,7 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .now-playing-transport > button[aria-pressed=true] { color:var(--primary); }
 .now-playing-backdrop { position:fixed; inset:0; z-index:2109; background:var(--overlay); backdrop-filter:blur(14px); }
 @property --player-orbit { syntax:"<angle>"; initial-value:0deg; inherits:false; }
-.now-playing-dialog { position:fixed; z-index:2110; left:50%; top:50%; transform:translate(-50%,-50%); width:min(calc(100% - 24px),520px); height:min(820px,calc(100dvh - 24px)); max-height:calc(100dvh - 24px); overflow:hidden; background:var(--player-surface) padding-box, conic-gradient(from var(--player-orbit, 0deg),var(--border) 0deg,var(--player-electric) 60deg,var(--border) 100deg,var(--player-lilac) 180deg,var(--border) 230deg,var(--player-coral) 300deg,var(--border) 360deg) border-box; background-color:var(--card); color:var(--foreground); border:1.5px solid transparent; border-radius:28px; box-shadow:0 24px 60px var(--overlay), -8px -6px 30px color-mix(in oklch,var(--player-electric) 15%,transparent), 8px 10px 34px color-mix(in oklch,var(--player-lilac) 18%,transparent); display:flex; flex-direction:column; outline:none; padding:12px 24px 18px; }
+.now-playing-dialog { position:fixed; z-index:2110; left:50%; top:calc((100dvh - var(--app-bottom-nav-height,70px))/2); transform:translate(-50%,-50%); width:min(calc(100% - 24px),520px); height:min(760px,calc(100dvh - var(--app-bottom-nav-height,70px) - 24px)); max-height:calc(100dvh - var(--app-bottom-nav-height,70px) - 24px); overflow:hidden; background:var(--player-surface) padding-box, conic-gradient(from var(--player-orbit, 0deg),var(--border) 0deg,var(--player-electric) 60deg,var(--border) 100deg,var(--player-lilac) 180deg,var(--border) 230deg,var(--player-coral) 300deg,var(--border) 360deg) border-box; background-color:var(--card); color:var(--foreground); border:1.5px solid transparent; border-radius:28px; box-shadow:0 24px 60px var(--overlay), -8px -6px 30px color-mix(in oklch,var(--player-electric) 15%,transparent), 8px 10px 34px color-mix(in oklch,var(--player-lilac) 18%,transparent); display:flex; flex-direction:column; outline:none; padding:12px 24px 18px; }
 .now-playing-header { display:grid; grid-template-columns:64px minmax(0,1fr) 64px; align-items:center; gap:6px; width:100%; max-width:1000px; margin:0 auto; flex-shrink:0; }
 .now-playing-header-control { width:64px; height:44px; }
 .now-playing-body { width:100%; flex:1; min-height:0; display:grid; grid-template-rows:minmax(0,1fr) auto auto auto auto; gap:clamp(6px,1.6dvh,16px); padding:12px 0 0; }
@@ -495,25 +495,26 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .mini-player-progress::-moz-progress-bar { background:var(--primary); }
 .mini-player-status { position:absolute; bottom:100%; padding:6px 16px; background:var(--card); border-radius:6px 6px 0 0; max-width:100%; }
 @media(max-width:767px) {
-.now-playing-dialog { padding-inline:16px; }
-.now-playing-body { gap:clamp(6px,1.4dvh,12px); padding:10px 0 0; }
-.now-playing-details h1 { font-size:24px; }
-.now-playing-details > p { font-size:15px; }
-.now-playing-play { width:70px; height:70px; }
-.now-playing-tools { padding-top:8px; }
+.now-playing-dialog { padding:8px 14px 12px; border-radius:22px; }
+.now-playing-body { gap:6px; padding:8px 0 0; }
+.now-playing-details h1 { font-size:22px; }
+.now-playing-details > p { font-size:14px; }
+.now-playing-play { width:60px; height:60px; }
+.now-playing-tools { padding-top:6px; }
+.now-playing-tools .player-control { height:44px; }
 .mini-player-inner { padding:8px 10px; gap:0; }
 .mini-player-inner > button:not(.mini-player-track) { width:36px; height:40px; flex-shrink:0; }
 .mini-player-track { gap:8px; }
 .mini-player-track > svg { width:16px; height:16px; }
 }
 @media(max-height:650px) {
-.now-playing-dialog { padding:6px 14px 10px; max-height:calc(100dvh - 16px); }
+.now-playing-dialog { padding:6px 14px 10px; max-height:calc(100dvh - var(--app-bottom-nav-height,70px) - 16px); }
 .now-playing-header-control { height:38px; }
-.now-playing-body { gap:8px; padding:4px 0; }
-.now-playing-cover { max-width:240px; }
+.now-playing-body { gap:6px; padding:4px 0; }
+.now-playing-cover { max-width:200px; }
 .now-playing-tools { padding-top:6px; }
-.now-playing-details h1 { font-size:22px; }
-.now-playing-play { width:62px; height:62px; }
+.now-playing-details h1 { font-size:20px; }
+.now-playing-play { width:56px; height:56px; }
 }
 @media(max-height:450px) and (min-width:540px) {
 .now-playing-dialog { width:min(720px,calc(100% - 24px)); }

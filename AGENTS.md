@@ -37,3 +37,4 @@ use the editor.
 - Mini-video mode swaps only the control layout for essential Vidstack play/mute controls; keep the media provider mounted to preserve playback while avoiding full-layout menu portals in the tiny window.
 - Memoize Vidstack source objects by URL/type; recreating them during presentation changes can trigger repeated source resets and freeze navigation.
 - Persistent players own their media color tokens and unlayered, narrowly scoped control defaults; why: module token changes and Library legacy resets must not restyle players during navigation.
+- When audio starts, pause video through `VideoPauseListener` before the native-video fallback; why: only Vidstack's player pause cancels queued live-TV autoplay requests that would otherwise restart video over radio.
