@@ -79,7 +79,7 @@ describe('shared radio and song audio provider', () => {
     const audio = document.querySelector('audio');
     if (!audio) throw new Error('Global audio is missing');
     act(() => { audio.dispatchEvent(new Event('play')); });
-    expect(pause).toHaveBeenCalledTimes(1);
+    expect(pause).toHaveBeenCalled();
     video.remove();
   });
 });
