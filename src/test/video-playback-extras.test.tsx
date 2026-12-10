@@ -20,19 +20,19 @@ vi.mock('@vidstack/react', () => ({
 }));
 
 describe('native video playback controls', () => {
-  let setActionHandler: Mock;
-  let session: { metadata: { title: string } | null; playbackState: string; setActionHandler: Mock };
+  let setActionHandler: Mock<(action: MediaSessionAction, handler: MediaSessionActionHandler | null) => void>;
+  let session: { metadata: { title: string } | null; playbackState: string; setActionHandler: typeof setActionHandler };
 
   beforeEach(() => {
     state.values = { paused: false, muted: false, canPictureInPicture: true, pictureInPicture: false };
     state.player.currentTime = 50;
     state.remote.play.mockReset(); state.remote.pause.mockReset(); state.remote.seek.mockReset();
-    setActionHandler = vi.fn();
+    setActionHandler = vi.fn<(action: MediaSessionAction, handler: MediaSessionActionHandler | null) => void>();
     session = { metadata: null, playbackState: 'none', setActionHandler };
     Object.defineProperty(navigator, 'mediaSession', { configurable: true, value: session });
     vi.stubGlobal('MediaMetadata', class {
       title: string;
-      constructor(init: MediaMetadataInit) { this.title = init.title; }
+      constructor(init: MediaMetadataInit) { this.title = init.title ?? ''; }
     });
   });
 
@@ -48,7 +48,7 @@ describe('native video playback controls', () => {
   });
 
   it('hides Picture in Picture when the browser cannot provide it', () => {
-    state.values.canPictureInPicture = false;
+    state.values['canPictureInPicture'] = false;
     render(<MiniVideoControls />);
     expect(screen.queryByRole('button', { name: 'Picture in Picture' })).toBeNull();
   });
@@ -57,12 +57,13 @@ describe('native video playback controls', () => {
     render(<VideoMediaSession title="Khalifa 2" />);
     expect(session.metadata?.title).toBe('Khalifa 2');
     expect(session.playbackState).toBe('playing');
-    const handlers = new Map<string, MediaSessionActionHandler>(setActionHandler.mock.calls);
-    handlers.get('play')?.({});
-    handlers.get('pause')?.({});
-    handlers.get('seekbackward')?.({ seekOffset: 15 });
-    handlers.get('seekforward')?.({ seekOffset: 10 });
-    handlers.get('seekto')?.({ seekTime: 80 });
+    const handlers = new Map<MediaSessionAction, MediaSessionActionHandler | null>();
+    for (const [action, handler] of setActionHandler.mock.calls) handlers.set(action, handler);
+    handlers.get('play')?.({ action: 'play' });
+    handlers.get('pause')?.({ action: 'pause' });
+    handlers.get('seekbackward')?.({ action: 'seekbackward', seekOffset: 15 });
+    handlers.get('seekforward')?.({ action: 'seekforward', seekOffset: 10 });
+    handlers.get('seekto')?.({ action: 'seekto', seekTime: 80 });
     expect(state.remote.play).toHaveBeenCalledTimes(1);
     expect(state.remote.pause).toHaveBeenCalledTimes(1);
     expect(state.remote.seek.mock.calls).toEqual([[35], [60], [80]]);
