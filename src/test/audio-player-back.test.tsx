@@ -10,7 +10,7 @@ it('Back minimises audio without navigating or replacing it; the next Back navig
   vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
   function PlayStation() {
     const player = useMusicPlayer();
-    return <button onClick={() => player.playTrack({ id: 'station', artistId: 'live-radio', title: 'Station', artist: 'Kampala', cover: '', audioUrl: 'https://example.com/live', kind: 'radio' })}>Start station</button>;
+    return <button onClick={() => player.playTrack({ id: 'station', artistId: 'live-radio', title: 'Station', artist: 'Kampala', cover: '', audioUrl: 'https://example.com/live', kind: 'radio', station: { frequency: '100.0 FM', location: 'Kampala', language: 'English', website: 'https://example.com/station' } })}>Start station</button>;
   }
   const root = createRootRoute({ staticData: { sitemap: false }, component: () => <MusicPlayerProvider><PlayStation /><GlobalMusicPlayer /><Outlet /></MusicPlayerProvider> });
   const home = createRoute({ staticData: { sitemap: false }, getParentRoute: () => root, path: '/', component: () => <p>Library</p> });
@@ -23,6 +23,7 @@ it('Back minimises audio without navigating or replacing it; the next Back navig
   await waitFor(() => expect(router.state.location.pathname).toBe('/radio'));
   fireEvent.click(await screen.findByRole('button', { name: 'Start station' }));
   await screen.findByRole('dialog');
+  expect(screen.queryByRole('link', { name: 'Station official website' })).toBeNull();
   const audio = document.querySelector('audio');
   const loads = vi.mocked(HTMLMediaElement.prototype.load).mock.calls.length;
   const pauses = vi.mocked(HTMLMediaElement.prototype.pause).mock.calls.length;
