@@ -1,5 +1,17 @@
 import { useEffect } from 'react';
 import { useMediaPlayer, useMediaRemote, useMediaState } from '@vidstack/react';
+import { PAUSE_VIDEO_EVENT } from '@/lib/playback';
+
+/** Cancel queued Vidstack autoplay as well as active playback when audio starts. */
+export function VideoPauseListener() {
+  const player = useMediaPlayer();
+  useEffect(() => {
+    const pause = () => player?.pause();
+    window.addEventListener(PAUSE_VIDEO_EVENT, pause);
+    return () => window.removeEventListener(PAUSE_VIDEO_EVENT, pause);
+  }, [player]);
+  return null;
+}
 
 /** Expose the persistent video to lock-screen, headset and notification controls. */
 export function VideoMediaSession({ title, live = false }: { title: string; live?: boolean }) {

@@ -6,7 +6,7 @@ import { PlayerGestures } from './PlayerGestures';
 import { LiveTvControls } from './LiveTvControls';
 import { PersistentVideoSlot } from './PersistentVideoSlot';
 import { MiniVideoControls } from './MiniVideoControls';
-import { VideoMediaSession } from './VideoMediaSession';
+import { VideoMediaSession, VideoPauseListener } from './VideoMediaSession';
 import type { ReactNode } from 'react';
 
 type LivePlayerProps = { channel: LiveTvChannel; onError: () => void; onChannelChange?: (id: string) => void; mini?: boolean; overlay?: ReactNode };
@@ -94,6 +94,7 @@ export function LiveTvPlayback({ channel, onError, onChannelChange, mini = false
       }}
     >
       <MediaProvider />
+      <VideoPauseListener />
       <VideoMediaSession title={`${channel.name} live`} live />
       <PlayerGestures />
       <VideoLoader loading={loading} />

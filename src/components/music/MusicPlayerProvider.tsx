@@ -12,6 +12,7 @@ import { EqualizerBars } from './EqualizerBars';
 import { QueueDialog } from './QueueDialog';
 import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
 import { playbackFeatures } from '@/lib/music/playback-policy';
+import { pauseAllVideos } from '@/lib/playback';
 export type { MusicTrack };
 interface Player {
  queue: MusicTrack[]; currentTrack: MusicTrack | undefined; nextTrack: MusicTrack | undefined; currentIndex: number; isPlaying: boolean; isLoading: boolean;
@@ -159,7 +160,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
    const media = event.target;
    if (!audio) return;
    if (media === audio) {
-    document.querySelectorAll('video').forEach(video => video.pause());
+    pauseAllVideos();
     return;
    }
    if (!(media instanceof HTMLVideoElement)) return;

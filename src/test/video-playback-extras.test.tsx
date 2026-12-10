@@ -2,11 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vite
 import { cleanup, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { MiniVideoControls } from '@/components/freshflix/MiniVideoControls';
-import { VideoMediaSession } from '@/components/freshflix/VideoMediaSession';
+import { VideoMediaSession, VideoPauseListener } from '@/components/freshflix/VideoMediaSession';
+import { PAUSE_VIDEO_EVENT } from '@/lib/playback';
 
 const state = vi.hoisted(() => ({
   values: { paused: false, muted: false, canPictureInPicture: true, pictureInPicture: false } as Record<string, boolean>,
-  player: { currentTime: 50 },
+  player: { currentTime: 50, pause: vi.fn() },
   remote: { play: vi.fn(), pause: vi.fn(), seek: vi.fn() },
 }));
 
@@ -26,6 +27,7 @@ describe('native video playback controls', () => {
   beforeEach(() => {
     state.values = { paused: false, muted: false, canPictureInPicture: true, pictureInPicture: false };
     state.player.currentTime = 50;
+    state.player.pause.mockReset();
     state.remote.play.mockReset(); state.remote.pause.mockReset(); state.remote.seek.mockReset();
     setActionHandler = vi.fn<(action: MediaSessionAction, handler: MediaSessionActionHandler | null) => void>();
     session = { metadata: null, playbackState: 'none', setActionHandler };
@@ -51,6 +53,12 @@ describe('native video playback controls', () => {
     state.values['canPictureInPicture'] = false;
     render(<MiniVideoControls />);
     expect(screen.queryByRole('button', { name: 'Picture in Picture' })).toBeNull();
+  });
+
+  it('cancels queued video autoplay through Vidstack when audio starts', () => {
+    render(<VideoPauseListener />);
+    window.dispatchEvent(new Event(PAUSE_VIDEO_EVENT));
+    expect(state.player.pause).toHaveBeenCalledTimes(1);
   });
 
   it('connects movie title and lock-screen play, pause and seek controls', () => {
