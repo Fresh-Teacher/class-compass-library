@@ -1,6 +1,10 @@
 # Repository app import
 
 ## Playback improvements
+- [ ] Pause any playing movie or TV channel when radio or music starts.
+- [ ] Remove the station website link and keep the compact audio panel above bottom navigation.
+- [ ] Add native Picture-in-Picture and lock-screen controls to persistent video.
+- [ ] Test media switching, phone sizing, Picture-in-Picture wiring and focused regressions.
 - [x] Keep the floating video header opaque across modules and restore audio control styling in the Library.
 - [x] Verify both styling fixes through real cross-page playback on phone and desktop, audio menus, and four focused player tests.
 - [x] Keep the compact video in the native top layer above navigation, ads and document viewers.
