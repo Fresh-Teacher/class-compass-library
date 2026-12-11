@@ -1,5 +1,10 @@
 # Repository app import
 
+## Sharebility remaining-post sweep
+- [ ] Reconcile every download sitemap URL against all source URL fields in the merged JSON.
+- [ ] Extract missing posts with rate limiting and checkpoints; distinguish verified files, external links and unresolved records.
+- [ ] Save a versioned merged JSON and confirm coverage without claiming every post has a working attachment.
+
 ## Playback improvements
 - [ ] Pause any playing movie or TV channel when radio or music starts.
 - [ ] Remove the station website link and keep the compact audio panel above bottom navigation.
